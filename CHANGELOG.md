@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/getmilpa/cache-config/compare/v0.1.0...v0.1.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* cite greenhouse decisions/0649 graduation contract ([4d38766](https://github.com/getmilpa/cache-config/commit/4d38766fd8eb29853c626a77e265afa6d12f4154))
+
 ## 0.1.0 (2026-12-15)
 
 

@@ -1,0 +1,76 @@
+{
+    "name": "milpa/cache-config",
+    "description": "Opt-in PSR-16 and PSR-6 cache adapters over swappable backends plus fail-closed typed configuration schema validation for Milpa apps.",
+    "keywords": [
+        "php",
+        "milpa",
+        "framework",
+        "cache",
+        "psr-16",
+        "psr-6",
+        "config",
+        "schema",
+        "validation",
+        "capability"
+    ],
+    "type": "milpa-capability",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/getmilpa/cache-config",
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "psr/cache": "^3.0",
+        "psr/simple-cache": "^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "milpa/core": ">=0.15 <1.0",
+        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milpa\\CacheConfig\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Milpa\\CacheConfig\\Tests\\": "tests/",
+            "Milpa\\Docs\\": "vendor/milpa/core/tools/gen-docs/"
+        }
+    },
+    "extra": {
+        "milpa": {
+            "capability": {
+                "id": "cache-config",
+                "title": "PSR-16 and PSR-6 cache adapters over swappable backends plus fail-closed typed config schema validation",
+                "unlocks": [
+                    "Milpa\\CacheConfig\\CacheBackendInterface",
+                    "Milpa\\CacheConfig\\ArrayCacheBackend",
+                    "Milpa\\CacheConfig\\FileCacheBackend",
+                    "Milpa\\CacheConfig\\SimpleCache",
+                    "Milpa\\CacheConfig\\CacheItemPool",
+                    "Milpa\\CacheConfig\\CacheItem",
+                    "Milpa\\CacheConfig\\FieldRule",
+                    "Milpa\\CacheConfig\\ConfigSchema",
+                    "Milpa\\CacheConfig\\ValidatedConfig"
+                ],
+                "provides": [
+                    "runtime.cache",
+                    "runtime.config-schema"
+                ],
+                "briefing": "Composer library milpa/cache-config is installed and autoloaded (do NOT add to plugin requires). Wrap any Milpa\\CacheConfig\\CacheBackendInterface (ArrayCacheBackend or FileCacheBackend) in SimpleCache (PSR-16) or CacheItemPool (PSR-6): expired entries are evicted and never served, and backend outages propagate CacheBackendException fail-closed instead of serving stale values as fresh. Validate app or plugin configuration manifests with ConfigSchema(fields: [...], allowUnknownKeys: false) and FieldRule::string/int/float/bool/array(): invalid inputs fail closed with ConfigValidationException listing every violation, while valid config returns immutable typed ValidatedConfig.",
+                "contracts": {
+                    "runtime.cache": "Milpa\\CacheConfig\\SimpleCache",
+                    "runtime.config-schema": "Milpa\\CacheConfig\\ConfigSchema"
+                }
+            }
+        }
+    }
+}
